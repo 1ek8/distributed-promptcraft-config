@@ -26,3 +26,22 @@ app:
   free-tier:
     max-projects: 3
     max-tokens-per-day: 50000
+
+---
+spring:
+  config:
+    activate:
+      on-profile: k8s
+  datasource:
+    url: jdbc:postgresql://host.docker.internal:9010/promptcraft_account
+    username: user
+    password: ${DB_PASSWORD:password}
+
+stripe:
+  api:
+    secret: ${STRIPE_TEST_SECRET_KEY:}
+  webhook:
+    secret: ${STRIPE_WEBHOOK_SECRET:}
+
+client:
+  url: ${FRONTEND_URL:http://localhost:5174/}

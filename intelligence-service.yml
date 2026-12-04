@@ -27,3 +27,22 @@ services:
     url: lb://account-service
   workspace:
     url: lb://workspace-service
+
+---
+spring:
+  config:
+    activate:
+      on-profile: k8s
+  datasource:
+    url: jdbc:postgresql://host.docker.internal:9010/promptcraft_intelligence
+    username: user
+    password: ${DB_PASSWORD:password}
+  ai:
+    openai:
+      api-key: ${OPENCODE_API_KEY:}
+
+services:
+  account:
+    url: http://account-service
+  workspace:
+    url: http://workspace-service
