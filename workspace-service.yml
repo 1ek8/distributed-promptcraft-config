@@ -80,3 +80,10 @@ minio:
   access-key: ${MINIO_ACCESS_KEY:minioadmin}
   secret-key: ${MINIO_SECRET_KEY:minioadmin123}
   project-bucket: projects
+
+app:
+  preview:
+    namespace: promptcraft-apps
+    # The proxy gets a public IP; nip.io makes <project>.<ip>.nip.io resolve to it.
+    domain: ${PREVIEW_DOMAIN:localhost}
+    proxy-port: ${PROXY_PORT:8090}
