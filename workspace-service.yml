@@ -56,3 +56,27 @@ minio:
   access-key: ${MINIO_ACCESS_KEY:minioadmin}
   secret-key: ${MINIO_SECRET_KEY:minioadmin123}
   project-bucket: projects
+
+---
+spring:
+  config:
+    activate:
+      on-profile: gke
+  datasource:
+    url: jdbc:postgresql://postgres:5432/promptcraft_workspace
+    username: user
+    password: ${DB_PASSWORD:password}
+  data:
+    redis:
+      host: redis
+      port: 6379
+
+services:
+  account:
+    url: http://account-service
+
+minio:
+  url: http://minio:9000
+  access-key: ${MINIO_ACCESS_KEY:minioadmin}
+  secret-key: ${MINIO_SECRET_KEY:minioadmin123}
+  project-bucket: projects

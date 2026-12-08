@@ -50,3 +50,20 @@ eureka:
     enabled: false
     register-with-eureka: false
     fetch-registry: false
+
+---
+spring:
+  config:
+    activate:
+      on-profile: gke
+  cloud:
+    discovery:
+      enabled: false
+  kafka:
+    bootstrap-servers: kafka:9092
+
+eureka:
+  client:
+    enabled: false
+    register-with-eureka: false
+    fetch-registry: false

@@ -46,3 +46,22 @@ services:
     url: http://account-service
   workspace:
     url: http://workspace-service
+
+---
+spring:
+  config:
+    activate:
+      on-profile: gke
+  datasource:
+    url: jdbc:postgresql://postgres:5432/promptcraft_intelligence
+    username: user
+    password: ${DB_PASSWORD:password}
+  ai:
+    openai:
+      api-key: ${OPENCODE_API_KEY:}
+
+services:
+  account:
+    url: http://account-service
+  workspace:
+    url: http://workspace-service

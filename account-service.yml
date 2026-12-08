@@ -45,3 +45,22 @@ stripe:
 
 client:
   url: ${FRONTEND_URL:http://localhost:5174/}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: gke
+  datasource:
+    url: jdbc:postgresql://postgres:5432/promptcraft_account
+    username: user
+    password: ${DB_PASSWORD:password}
+
+stripe:
+  api:
+    secret: ${STRIPE_TEST_SECRET_KEY:}
+  webhook:
+    secret: ${STRIPE_WEBHOOK_SECRET:}
+
+client:
+  url: ${FRONTEND_URL:http://localhost:8080/}
